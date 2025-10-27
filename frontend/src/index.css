@@ -1,0 +1,31 @@
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #131313; /* Soft neutral dark background */
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: inherit;
+  /* Main glass effect layer: translucent white blur + soft shadow */
+  backdrop-filter: blur(38px) saturate(130%);
+  background: rgba(255,255,255,0.11);
+  box-shadow: 0 6px 56px 0 rgba(31,38,135,0.11);
+  opacity: 0.9;
+  z-index: -1;
+  pointer-events: none;
+  animation: breathe-bg 8s ease-in-out infinite;
+}
+
+
+@keyframes breathe-bg {
+  0% { opacity: 0.62; filter: blur(32px); }
+  50% { opacity: 0.92; filter: blur(46px); }
+  100% { opacity: 0.62; filter: blur(32px); }
+}
